@@ -9,6 +9,12 @@ part of [MRPT](https://github.com/MRPT/mrpt/). The ICP parameters and the
 maps to build are configured in an MRPT INI file (see
 `tutorial/icp_slam_demo.ini`).
 
+The SLAM algorithm is a simple incremental map builder: each new scan is
+aligned to the current map with ICP, without any explicit loop closure. It is
+efficient and well tested, and suffices for small to mid-sized maps, as long as
+the accumulated error does not grow too much before revisiting known areas.
+Larger maps require more advanced SLAM methods.
+
 Coordinate frames follow
 [REP 105: "Coordinate Frames for Mobile Platforms"](https://www.ros.org/reps/rep-0105.html).
 
@@ -23,6 +29,8 @@ sudo apt install ros-$ROS_DISTRO-mrpt-icp-slam-2d
 Or build from sources by cloning this repository into a colcon workspace.
 
 ## Demos
+
+Demo video (ROS 1 version): [YouTube](https://www.youtube.com/watch?v=cMbI0Ca55gw)
 
 ICP SLAM offline, from the `.rawlog` dataset bundled with the package:
 
